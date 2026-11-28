@@ -23,7 +23,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!validate_required($name)) {
         $errors['name'] = 'Name is required.';
     } elseif (!validate_length($name, 2, 60)) {
-        $errors['name'] = 'Name must be between 2 and 60 characters.';
+        $errors['name'] = 'Invalid name: must be between 2 and 60 characters.';
     }
 
     if (!validate_required($email)) {
@@ -35,7 +35,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!validate_required($message)) {
         $errors['message'] = 'Message is required.';
     } elseif (!validate_length($message, 10, 1000)) {
-        $errors['message'] = 'Message must be between 10 and 1000 characters.';
+        $errors['message'] = 'Invalid message: must be between 10 and 1000 characters.';
     }
 
     $hasErrors = $errors['name'] !== '' || $errors['email'] !== '' || $errors['message'] !== '';
